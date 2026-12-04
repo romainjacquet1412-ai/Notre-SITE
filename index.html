@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Romain &amp; Tess — Notre Univers</title>
+  <title>Romain &amp; Tess</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,16 +12,14 @@
   />
   <style>
     :root {
-      --bg-cream: #fdf7f5;
-      --bg-blush: #f7e6e4;
-      --rose-soft: #eac7c3;
-      --rose-deep: #b5656a;
-      --rose-accent: #9b4b52;
-      --text-ink: #382628;
-      --text-muted: #765a5e;
-      --card-bg: rgba(255, 252, 251, 0.88);
-      --border-soft: rgba(181, 101, 106, 0.2);
-      --shadow-soft: 0 14px 40px rgba(122, 63, 68, 0.08);
+      --bg: #fdf7f5;
+      --surface: #fffdfb;
+      --blush: #f7e6e4;
+      --rose: #b5656a;
+      --rose-dark: #96484e;
+      --ink: #382628;
+      --muted: #765a5e;
+      --border: rgba(181, 101, 106, 0.22);
     }
 
     * {
@@ -30,512 +28,199 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #fffafa 0%, var(--bg-cream) 48%, var(--bg-blush) 100%);
-      color: var(--text-ink);
-      line-height: 1.7;
+      background: linear-gradient(180deg, #fffafa 0%, var(--bg) 55%, var(--blush) 100%);
+      color: var(--ink);
+      line-height: 1.65;
       min-height: 100vh;
-      overflow-x: hidden;
+      padding: 40px 18px 60px;
     }
 
-    .font-serif {
-      font-family: 'Cormorant Garamond', serif;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Barre de navigation douce */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      background: rgba(253, 247, 245, 0.82);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .nav-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .nav-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--rose-accent);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--rose-accent);
-    }
-
-    /* Hero en arche */
-    header.hero {
-      padding: 46px 20px 30px;
-      text-align: center;
-    }
-
-    .arch-card {
+    .wrap {
       max-width: 680px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 340px 340px 28px 28px;
-      padding: 64px 34px 44px;
-      box-shadow: var(--shadow-soft);
     }
 
-    .hero-kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
+    .arch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 320px 320px 28px 28px;
+      padding: 64px 32px 38px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(122, 63, 68, 0.08);
+    }
+
+    .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--rose-deep);
-      margin-bottom: 10px;
+      color: var(--rose);
       font-weight: 600;
+      margin-bottom: 8px;
     }
 
-    .hero h1 {
+    h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
       font-weight: 500;
-      color: var(--text-ink);
-      line-height: 1.12;
-      margin-bottom: 12px;
+      line-height: 1.1;
+      margin-bottom: 10px;
     }
 
-    .hero-subtitle {
+    .subtitle {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.25rem;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 24px;
     }
 
-    /* Compteur en direct */
-    .counter-box {
-      background: #fff9f8;
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 18px;
-      margin-top: 12px;
-    }
-
-    .counter-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .counter-grid {
+    .counter {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
     }
 
-    .time-cell {
-      background: var(--bg-cream);
-      border-radius: 14px;
-      padding: 10px 6px;
-      border: 1px solid rgba(181, 101, 106, 0.14);
-    }
-
-    .time-num {
+    .counter-cell span.num {
       display: block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 600;
-      color: var(--rose-accent);
+      color: var(--rose-dark);
       line-height: 1.1;
     }
 
-    .time-unit {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    .counter-cell span.lbl {
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
-    /* Sections */
-    section {
-      padding: 26px 0;
+    .box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(122, 63, 68, 0.06);
     }
 
-    .section-head {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .section-head h2 {
+    .box-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.1rem;
-      font-weight: 500;
-      color: var(--text-ink);
-    }
-
-    .section-head p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    /* Grille Musique & Vocal */
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .media-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--rose-accent);
-      background: var(--bg-blush);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .media-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 600;
       margin-bottom: 4px;
     }
 
-    .media-artist {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    button.btn {
-      appearance: none;
-      border: none;
-      cursor: pointer;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .box-sub {
       font-size: 0.88rem;
-      font-weight: 500;
-      padding: 10px 16px;
-      border-radius: 999px;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    button.btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--rose-accent);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--bg-blush);
-      color: var(--text-ink);
-      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
     audio {
       width: 100%;
       height: 38px;
-      margin-top: 6px;
-      border-radius: 12px;
+      margin-bottom: 10px;
     }
 
-    .status-note {
+    .hint {
       font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 8px;
-      min-height: 20px;
+      color: var(--muted);
     }
 
-    .transcript-box {
-      margin-top: 14px;
-      background: #fff9f8;
-      border-left: 3px solid var(--rose-deep);
+    .vocal-text {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border-left: 3px solid var(--rose);
       border-radius: 0 14px 14px 0;
-      padding: 14px 16px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.18rem;
-      color: var(--text-ink);
+      font-size: 1.2rem;
     }
 
-    .lyric-quote {
-      margin-top: 14px;
-      background: #fff9f8;
-      border-radius: 14px;
-      padding: 14px 16px;
-      border: 1px dashed var(--border-soft);
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Timeline & Lettre */
-    .timeline {
-      display: grid;
-      gap: 14px;
-    }
-
-    .timeline-item {
-      background: #fff9f8;
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 16px 20px;
-    }
-
-    .timeline-date {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--rose-accent);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .timeline-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 2px 0 4px;
-    }
-
-    .letter-paper {
-      background: #fffdfb;
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 28px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      line-height: 1.65;
-    }
-
-    .letter-paper p + p {
-      margin-top: 14px;
-    }
-
-    .signature {
-      margin-top: 18px;
-      font-style: italic;
-      font-size: 1.35rem;
-      color: var(--rose-accent);
-    }
-
-    footer {
-      text-align: center;
-      padding: 36px 20px 50px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    @media (max-width: 720px) {
-      .media-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 560px) {
+      .arch {
+        border-radius: 210px 210px 24px 24px;
+        padding: 52px 20px 30px;
       }
 
-      .counter-grid {
+      .counter {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .arch-card {
-        border-radius: 220px 220px 24px 24px;
-        padding: 52px 20px 32px;
       }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <a href="#top" class="nav-brand">Romain &amp; Tess</a>
-      <div class="nav-links">
-        <a href="#musique-vocal">Musique &amp; Vocal</a>
-        <a href="#histoire">Notre Histoire</a>
-        <a href="#lettre">Mot Doux</a>
-      </div>
-    </div>
-  </nav>
+  <div class="wrap">
+    <header class="arch">
+      <div class="kicker">Romain &amp; Tess</div>
+      <h1>Notre Histoire</h1>
+      <p class="subtitle">Depuis le 24 décembre 2025</p>
 
-  <header id="top" class="hero">
-    <div class="arch-card">
-      <div class="hero-kicker">Notre Jardin Secret</div>
-      <h1>Romain &amp; Tess</h1>
-      <p class="hero-subtitle">Chaque instant à tes côtés rend tout plus doux et plus léger.</p>
-
-      <div class="counter-box">
-        <div class="counter-label">Ensemble depuis le 24 décembre 2025</div>
-        <div class="counter-grid" aria-live="polite">
-          <div class="time-cell">
-            <span id="days" class="time-num">0</span>
-            <span class="time-unit">Jours</span>
-          </div>
-          <div class="time-cell">
-            <span id="hours" class="time-num">00</span>
-            <span class="time-unit">Heures</span>
-          </div>
-          <div class="time-cell">
-            <span id="minutes" class="time-num">00</span>
-            <span class="time-unit">Minutes</span>
-          </div>
-          <div class="time-cell">
-            <span id="seconds" class="time-num">00</span>
-            <span class="time-unit">Seconds</span>
-          </div>
+      <div class="counter" aria-live="polite">
+        <div class="counter-cell">
+          <span id="days" class="num">0</span>
+          <span class="lbl">Jours</span>
+        </div>
+        <div class="counter-cell">
+          <span id="hours" class="num">00</span>
+          <span class="lbl">Heures</span>
+        </div>
+        <div class="counter-cell">
+          <span id="minutes" class="num">00</span>
+          <span class="lbl">Minutes</span>
+        </div>
+        <div class="counter-cell">
+          <span id="seconds" class="num">00</span>
+          <span class="lbl">Secondes</span>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <section id="musique-vocal">
-      <div class="section-head">
-        <h2>Notre Bande-Son &amp; Mon Vocal</h2>
-        <p>La chanson qui nous accompagne et le message que je voulais te laisser.</p>
-      </div>
-
-      <div class="media-grid">
-        <!-- Carte Musique JUL -->
-        <article class="card">
-          <span class="media-badge">Notre Musique</span>
-          <h3 class="media-title">État d'âme</h3>
-          <div class="media-artist">JUL — Le son qui met tout le monde d'accord entre nous</div>
-
-          <div class="btn-group">
-            <button id="julToggleBtn" class="btn btn-primary" type="button" onclick="toggleAudio('julAudio', 'julToggleBtn', 'julStatus')">
-              ▶ Écouter « État d'âme »
-            </button>
-          </div>
-
-          <audio id="julAudio" controls preload="metadata" src="etat-d-ame-jul.mp3"></audio>
-          <div id="julStatus" class="status-note">
-            Place le fichier <strong>etat-d-ame-jul.mp3</strong> à côté de ce fichier HTML pour le lancer ici.
-          </div>
-
-          <div class="lyric-quote">
-            Même quand on met <strong>« État d'âme »</strong> à fond et qu'on refait le monde, nos moments ensemble restent les meilleurs.
-          </div>
-        </article>
-
-        <!-- Carte Enregistrement Vocal -->
-        <article class="card">
-          <span class="media-badge">Vocal pour Tess</span>
-          <h3 class="media-title">Mon petit vocal pour toi</h3>
-          <div class="media-artist">Enregistré avec le cœur par Romain</div>
-
-          <div class="btn-group">
-            <button id="vocalToggleBtn" class="btn btn-primary" type="button" onclick="toggleAudio('vocalAudio', 'vocalToggleBtn', 'vocalStatus')">
-              🎙 Écouter le vocal
-            </button>
-            <button class="btn btn-secondary" type="button" onclick="toggleTranscript()">
-              Lire les paroles
-            </button>
-          </div>
-
-          <audio id="vocalAudio" controls preload="metadata" src="vocal-romain.mp3"></audio>
-          <div id="vocalStatus" class="status-note">
-            Place ton enregistrement <strong>vocal-romain.mp3</strong> à côté de ce fichier HTML pour l'écouter.
-          </div>
-
-          <div id="transcriptBox" class="transcript-box">
-            « Salut mon amour. Je me disais justement qu'il fallait que je te laisse un petit mot. Quand je suis avec toi, j'ai l'impression que la journée passe trop vite et que tout est plus léger. J'adore nos délires, nos petites habitudes, même quand on met état d'âme à fond et qu'on refait le monde. Enfin voilà, je veux juste te rappeler que je tiens énormément à toi et que je suis là à fond. Passe une super journée, je t'aime. »
-          </div>
-        </article>
-      </div>
+    <section class="box">
+      <h2 class="box-title">État d'âme — JUL</h2>
+      <p class="box-sub">Notre musique</p>
+      <audio controls preload="metadata" src="etat-d-ame-jul.mp3"></audio>
+      <p class="hint">Place le fichier <strong>etat-d-ame-jul.mp3</strong> à côté de ce fichier HTML.</p>
     </section>
 
-    <section id="histoire">
-      <div class="section-head">
-        <h2>Notre Histoire</h2>
-        <p>Les petits et grands moments qui font notre complicité.</p>
-      </div>
-
-      <div class="card timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">24 décembre 2025</div>
-          <div class="timeline-title">Le début de notre histoire</div>
-          <p>Le moment où tout a commencé entre Romain et Tess, et où chaque journée a pris une autre couleur.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">Nos habitudes &amp; nos délires</div>
-          <div class="timeline-title">Refaire le monde en musique</div>
-          <p>Les instants simples, les fous rires, nos petites habitudes et « État d'âme » de JUL qui accompagne nos moments.</p>
-        </div>
+    <section class="box">
+      <h2 class="box-title">Mon vocal pour toi</h2>
+      <p class="box-sub">Enregistrement de Romain</p>
+      <audio controls preload="metadata" src="Enregistrement.m4a"></audio>
+      <p class="hint">Place ton fichier <strong>Enregistrement.m4a</strong> à côté de ce fichier HTML.</p>
+      <div class="vocal-text">
+        « Salut mon amour. Je me disais justement qu'il fallait que je te laisse un petit mot. Quand je suis avec toi, j'ai l'impression que la journée passe trop vite et que tout est plus léger. J'adore nos délires, nos petites habitudes, même quand on met état d'âme à fond et qu'on refait le monde. Enfin voilà, je veux juste te rappeler que je tiens énormément à toi et que je suis là à fond. Passe une super journée, je t'aime. »
       </div>
     </section>
-
-    <section id="lettre">
-      <div class="section-head">
-        <h2>Pour Toi, Tess</h2>
-        <p>Un petit mot doux à relire quand tu veux.</p>
-      </div>
-
-      <div class="card">
-        <div class="letter-paper">
-          <p>Salut mon amour,</p>
-          <p>
-            Quand je suis avec toi, j'ai l'impression que la journée passe trop vite et que tout est plus léger.
-            J'adore nos délires, nos petites habitudes, même quand on met <em>État d'âme</em> à fond et qu'on refait le monde.
-          </p>
-          <p>
-            Je voulais juste te rappeler que je tiens énormément à toi et que je suis là à fond, aujourd'hui et tous les jours.
-          </p>
-          <div class="signature">Je t'aime fort — Romain</div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Fait avec tendresse pour Romain &amp; Tess
-  </footer>
+  </div>
 
   <script>
-    // Compteur depuis le 24 décembre 2025 à 00
+    const start = new Date('2025-12-24T00:00:00').getTime();
+
+    function tick() {
+      const diff = Math.max(0, Date.now() - start);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

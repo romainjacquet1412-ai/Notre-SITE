@@ -93,6 +93,14 @@ footer{padding:3rem 1.5rem 4rem;text-align:center;color:var(--soft);font-style:i
  .it .arch,.it:nth-child(even) .arch{order:0;justify-self:start;max-width:300px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* Masquer le badge « Powered by Netlify » s'il est injecté sur la page */
+a[href*="netlify.com"],
+a[href*="netlify.app"],
+[class*="netlify-badge"],
+[id*="netlify-badge"],
+iframe[src*="netlify"] { display: none !important; }
+
 </style>
 </head>
 <body>
